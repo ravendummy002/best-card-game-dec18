@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound — Duel of the Drowned Lanterns</title>
+<meta name="description" content="Tidebound: an original lane card battler. Duel the Tide Warden with Tide, Ember, Gale and Stone cards across three lanes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="app">
+  <section id="title-screen" class="screen">
+    <div class="title-lanterns" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="eyebrow">A LANTERN DUEL ON THE DROWNED COAST</p>
+    <h1>TIDEBOUND</h1>
+    <h2>Duel of the Drowned Lanterns</h2>
+    <p class="tagline">Raise your lanterns before the Tide Warden drowns the last light.<br>
+    Play creatures into three lanes, chain affinities, and strike the Warden down from 20 life.</p>
+    <div class="title-cards" id="title-cards" aria-hidden="true"></div>
+    <div class="title-actions">
+      <button id="start-btn" class="big-btn">⚓ &nbsp;Begin the Duel</button>
+      <button id="how-btn" class="ghost-btn">How to play</button>
+      <button id="mute-btn-title" class="ghost-btn">Sound: on</button>
+    </div>
+    <div id="how-panel" class="how-panel hidden">
+      <h3>How to play</h3>
+      <ul>
+        <li><b>Goal:</b> reduce the Tide Warden from <b>20 life</b> to 0 before your lanterns go out.</li>
+        <li><b>Mana:</b> you gain one more lantern each turn (up to 8). Cards cost the number in the blue orb.</li>
+        <li><b>Lanes:</b> click a card, then a glowing lane. Creatures fight the creature opposite them; an empty lane lets them strike the Warden.</li>
+        <li><b>Affinities:</b> <span class="aff tide">● Tide</span> <span class="aff ember">▲ Ember</span> <span class="aff gale">◆ Gale</span> <span class="aff stone">■ Stone</span> — play two of one affinity in a turn for a <b>Resonance</b> bonus.</li>
+        <li><b>Keywords:</b> <b>Rush</b> attacks at once · <b>Guard</b> must be fought first · <b>Leech</b> heals you · <b>Ward</b> blocks the first hit.</li>
+        <li><b>Keys:</b> 1–6 select card · Q/W/E choose lane · Enter play · Space end turn · R restart · M mute.</li>
+      </ul>
+    </div>
+    <p class="keys-hint">Mouse + keyboard &nbsp;·&nbsp; 1–6 select &nbsp;·&nbsp; Q W E lanes &nbsp;·&nbsp; Space end turn &nbsp;·&nbsp; R restart</p>
+  </section>
+
+  <section id="game-screen" class="screen hidden">
+    <header id="top-bar">
+      <div class="hero opponent-hero" id="opponent-hero"></div>
+      <div id="turn-banner"><div id="turn-label">Your turn</div><div id="turn-sub">Turn 1 · play a card or end turn</div></div>
+      <div class="hero player-hero" id="player-hero"></div>
+    </header>
+    <div id="opponent-hand" class="hand opponent-hand" aria-label="Opponent hand"></div>
+    <main id="board">
+      <div id="lanes"></div>
+      <div id="combat-log" aria-live="polite"></div>
+    </main>
+    <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+    <footer id="action-bar">
+      <div id="mana-orbs" aria-label="Mana"></div>
+      <div id="hint">Select a card in your hand.</div>
+      <button id="end-btn" class="big-btn small">End Turn ⏵</button>
+      <button id="restart-btn" class="ghost-btn">Restart (R)</button>
+      <button id="mute-btn" class="ghost-btn">Sound: on</button>
+    </footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div class="end-lantern" id="end-lantern">🏮</div>
+    <p class="eyebrow" id="end-eyebrow">THE DUEL IS DONE</p>
+    <h1 id="end-title">The lanterns rise</h1>
+    <p class="tagline" id="end-text">Dawn finds the coast lit again.</p>
+    <div id="end-stats"></div>
+    <div class="title-actions">
+      <button id="again-btn" class="big-btn">Play again</button>
+      <button id="menu-btn" class="ghost-btn">Title screen</button>
+    </div>
+    <p class="keys-hint">Press R to play again</p>
+  </section>
+</div>
+<div id="floaters" aria-hidden="true"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
